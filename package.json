@@ -1,0 +1,14 @@
+{
+  "name": "agentfrisk",
+  "version": "0.1.0",
+  "description": "Frisk agent skill / rules files (Claude Code skills, AGENTS.md, Cursor rules) for poisoned instructions before you load them.",
+  "type": "module",
+  "bin": { "agentfrisk": "bin/agentfrisk.js" },
+  "files": ["bin/", "src/"],
+  "scripts": { "test": "node test/detect.test.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["ai-agents", "claude-code", "skills", "security", "prompt-injection", "supply-chain", "cursor", "agents-md", "scanner"],
+  "license": "MIT",
+  "author": "ryanda_aldo",
+  "repository": { "type": "git", "url": "https://github.com/ryanda9910/agentfrisk" }
+}

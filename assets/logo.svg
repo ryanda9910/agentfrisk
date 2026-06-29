@@ -1,0 +1,15 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="agentfrisk">
+  <rect width="128" height="128" rx="28" fill="#0D0F12"/>
+  <rect x="0.5" y="0.5" width="127" height="127" rx="27.5" stroke="#34D399" stroke-opacity="0.18"/>
+  <!-- a skill / instruction document (folded corner) -->
+  <path d="M34 26 h44 l16 16 v60 a4 4 0 0 1-4 4 H34 a4 4 0 0 1-4-4 V30 a4 4 0 0 1 4-4 z" fill="none" stroke="#3A4048" stroke-width="5"/>
+  <path d="M78 26 v16 h16" fill="none" stroke="#3A4048" stroke-width="5" stroke-linejoin="round"/>
+  <!-- instruction lines -->
+  <line x1="40" y1="50" x2="68" y2="50" stroke="#3A4048" stroke-width="4" stroke-linecap="round"/>
+  <!-- the poisoned hidden directive (red) -->
+  <line x1="40" y1="62" x2="74" y2="62" stroke="#F87171" stroke-width="4" stroke-linecap="round"/>
+  <line x1="40" y1="74" x2="60" y2="74" stroke="#3A4048" stroke-width="4" stroke-linecap="round"/>
+  <!-- magnifier frisking the poisoned line -->
+  <circle cx="78" cy="74" r="20" fill="none" stroke="#34D399" stroke-width="6"/>
+  <line x1="93" y1="89" x2="104" y2="100" stroke="#34D399" stroke-width="8" stroke-linecap="round"/>
+</svg>

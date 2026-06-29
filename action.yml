@@ -1,0 +1,23 @@
+name: "agentfrisk"
+description: "Frisk agent skill / rules files for poisoned instructions. Fails the job on a blocking finding."
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  path:
+    description: "Directory or file to scan"
+    required: false
+    default: "."
+  args:
+    description: "Extra args, e.g. --fail-on critical or --baseline .agentfrisk-baseline.json"
+    required: false
+    default: ""
+  ref:
+    description: "git ref of ryanda9910/agentfrisk to run"
+    required: false
+    default: "main"
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: npx -y "github:ryanda9910/agentfrisk#${{ inputs.ref }}" ${{ inputs.args }} "${{ inputs.path }}"

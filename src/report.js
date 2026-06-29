@@ -22,7 +22,8 @@ export function formatReport(items, { failOn = "high", baseline = null } = {}) {
     lines.push(`  ${c("36", sanitize(rel(i.file)))}`);
     for (const f of i.findings) {
       const muted = baseline && baseline.has(f.fingerprint);
-      lines.push(`    ${c(muted ? "90" : COLORS[f.severity], MARK[f.severity] + " " + f.severity.padEnd(8))}  ${sanitize(f.message)}${muted ? c("90", " (baselined)") : ""}`);
+      const tag = (muted ? c("90", " (baselined)") : "") + (f.source === "ai" ? c("35", " [ai]") : "");
+      lines.push(`    ${c(muted ? "90" : COLORS[f.severity], MARK[f.severity] + " " + f.severity.padEnd(8))}  ${sanitize(f.message)}${tag}`);
       if (f.evidence && !muted) lines.push(`        ${c("90", "↳ " + truncate(f.evidence, 96))}`);
     }
   }

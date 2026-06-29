@@ -1,6 +1,6 @@
 {
   "name": "agentfrisk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Frisk agent skill / rules files (Claude Code skills, AGENTS.md, Cursor rules) for poisoned instructions before you load them.",
   "type": "module",
   "bin": { "agentfrisk": "bin/agentfrisk.js" },

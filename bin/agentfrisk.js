@@ -2,9 +2,12 @@
 // agentfrisk — frisk agent skill / rules files for poisoned instructions.
 import { readFileSync, writeFileSync } from "node:fs";
 import { scanPath } from "../src/scan.js";
+import { fingerprint } from "../src/detect.js";
 import { formatReport, formatSarif, countBlocking } from "../src/report.js";
+import { aiScanText, aiAvailable } from "../src/ai.js";
+import { readFileSync as _rf } from "node:fs";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const HELP = `agentfrisk ${VERSION} — frisk agent skill / rules files for poisoned instructions
 
 USAGE
@@ -16,6 +19,8 @@ WHAT IT SCANS
   .github/copilot-instructions.md — the files a coding agent loads and obeys.
 
 OPTIONS
+  --ai                 deep-scan with an LLM for obfuscated poisoning the regex misses
+                       (needs OPENROUTER_API_KEY or ANTHROPIC_API_KEY; opt-in)
   --json               machine-readable output
   --sarif              SARIF 2.1.0 output for GitHub code scanning
   --baseline <file>    suppress findings listed in this baseline (fail only on new ones)
@@ -33,6 +38,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--json") o.json = true;
+    else if (a === "--ai") o.ai = true;
     else if (a === "--sarif") o.sarif = true;
     else if (a === "--no-color") process.env.NO_COLOR = "1";
     else if (a === "--baseline") o.baselineFile = argv[++i];
@@ -48,7 +54,7 @@ function parseArgs(argv) {
 
 function loadBaseline(file) { const p = JSON.parse(readFileSync(file, "utf8")); return new Set(Array.isArray(p) ? p : p.fingerprints || []); }
 
-function main() {
+async function main() {
   const o = parseArgs(process.argv.slice(2));
   if (o.help) { console.log(HELP); return 0; }
   if (o.version) { console.log(VERSION); return 0; }
@@ -60,6 +66,19 @@ function main() {
 
   let items;
   try { items = scanPath(o.path); } catch (e) { console.error(`agentfrisk: ${e.message}`); return 2; }
+
+  if (o.ai) {
+    if (!aiAvailable()) console.error("agentfrisk: --ai needs OPENROUTER_API_KEY or ANTHROPIC_API_KEY; running regex-only.");
+    else for (const it of items) {
+      if (it.error) continue;
+      try {
+        const text = _rf(it.file, "utf8");
+        const extra = await aiScanText(it.file, text, it.findings);
+        for (const f of extra) f.fingerprint = fingerprint(f);
+        it.findings.push(...extra);
+      } catch (e) { console.error(`agentfrisk: --ai failed on ${it.file} (${e.message})`); }
+    }
+  }
 
   if (o.writeBaseline) {
     const fps = [...new Set(items.flatMap((i) => i.findings.map((f) => f.fingerprint)))];
@@ -75,4 +94,4 @@ function main() {
   return countBlocking(items, o.failOn, baseline) ? 1 : 0;
 }
 
-process.exit(main());
+main().then((code) => process.exit(code)).catch((e) => { console.error(e); process.exit(2); });
